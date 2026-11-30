@@ -1,5 +1,11 @@
 /* 外区 Apple ID 新手教程站的布局和教程专用部件。颜色、间距、字号全部来自 xxd-ui-kit 的令牌；组件本身用 xxd.css。
    外壳（顶栏、左导航、正文、右目录）照 ui.xiaoxiaodong.ai 展示站的结构。 */
+/* 兜底：组件库只给正文区（.xxd-prose）里的链接定了颜色。正文区以外、又没有自己规则的链接
+   （比如首页流程图下面的那几条）会落回浏览器默认的蓝色和紫色。放在最靠前的 base 层，
+   组件库和本文件里任何一条规则都能盖过它。 */
+@layer base {
+  a { color: var(--action-text); }
+}
 @layer site {
   html { scroll-padding-top: calc(var(--site-top-h) + var(--space-4)); }
   /* 外壳：左导航宽度 + 整页最宽 1280px。更宽的屏幕整页居中，顶栏的内容跟着同一个宽度，
@@ -136,6 +142,8 @@
   }
   .flow__how-h { margin: var(--space-4) 0 4px; font-size: var(--text-sm); line-height: 20px; }
   .flow__how { margin: 0; padding-inline-start: 1.4em; color: var(--muted); font-size: var(--text-sm); line-height: 22px; }
+  .flow__how a { text-decoration-color: var(--line-control); text-underline-offset: 3px; }
+  .flow__how a:hover { text-decoration-color: var(--action); }
   .flow__note { display: flex; gap: 6px; align-items: flex-start; margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--text-xs); line-height: 20px; }
   .flow__note > i { flex: none; margin-top: 3px; }
   @media (prefers-reduced-motion: reduce) { .flow__dot { animation: none; opacity: 0; } }
