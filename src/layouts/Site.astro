@@ -100,8 +100,6 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <link rel="stylesheet" href={asset("xxd/xxd.css")} />
     <link rel="stylesheet" href={asset("site.css")} />
     <script is:inline src={asset("xxd/icons.js")}></script>
-    <!-- 鼠标在站内链接上停一下，浏览器就先把那一页取回来（不执行它的脚本），点下去更快。不认这个的浏览器当它不存在 -->
-    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: `${import.meta.env.BASE_URL}*` }, eagerness: "moderate" }] })} />
     <script is:inline src={asset("xxd/xxd.js")}></script>
   </head>
   <body class="xxd-page">
