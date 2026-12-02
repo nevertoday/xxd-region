@@ -571,3 +571,22 @@
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 }
+
+@layer site {
+  /* ---------- 学习进度（逻辑在 public/progress.js） ---------- */
+  /* 侧栏：做完的步骤，序号换成一个勾 */
+  .site-nav [data-done] .site-nav__num { position: relative; color: transparent; }
+  .site-nav [data-done] .site-nav__num::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--success-strong); }
+  /* 检查点全勾上：一句话 + 去下一步的按钮；读者亲手勾完的那一下滑进来 */
+  .checkpoint__done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+  .checkpoint__done[hidden] { display: none; }
+  .checkpoint__next { text-decoration: none; }
+  @keyframes checkpoint-in { from { opacity: 0; transform: translateY(6px); } }
+  .checkpoint__done[data-fresh] { animation: checkpoint-in 280ms ease-out; }
+  @media (prefers-reduced-motion: reduce) { .checkpoint__done[data-fresh] { animation: none; } }
+  /* 首页：清掉学习记录，一行不起眼的小字 */
+  .progress-reset { display: block; margin: var(--space-3) 0 0; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--text-xs); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .progress-reset[hidden] { display: none; }
+  .progress-reset:hover:not(:disabled) { color: var(--ink); }
+  .progress-reset:disabled { text-decoration: none; cursor: default; }
+}

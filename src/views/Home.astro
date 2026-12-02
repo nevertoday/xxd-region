@@ -80,9 +80,10 @@ const headings = [["h-pain", C.painH], ["h-lessons", C.lessonsH], ["h-fit", C.fi
     <h1>{C.h1}</h1>
     <p class="home__lead">{C.lead[0]}<mark>{C.lead[1]}</mark>{C.lead[2]}</p>
     <div class="home__cta">
-      <a class="xxd-btn" data-variant="primary" href={lessonHref(LESSONS[0], lang)}>{C.cta[0]}<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+      <a class="xxd-btn" data-variant="primary" id="home-cta" href={lessonHref(LESSONS[0], lang)} data-href={lessonHref(LESSONS[0], lang)} data-label={C.cta[0]}><span>{C.cta[0]}</span><i data-xxd-icon="ArrowRight" data-size="16"></i></a>
       <a class="xxd-btn" data-variant="ghost" href={stepHref(STEPS[0], fl)} hreflang={fl === lang ? undefined : fl}>{C.cta[1]}</a>
     </div>
+    <button class="progress-reset" id="progress-reset" type="button" hidden></button>
     <p class="home__note">{C.ctaNote}</p>
 
     <section aria-labelledby="h-pain">

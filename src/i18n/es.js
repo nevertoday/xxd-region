@@ -3,6 +3,7 @@
 // 这些语言只有首页和新手入门三课；完整教程、How-to、Wiki、常见问题链到英文版，所以导航里写明「英文」。
 export default {
   ui: {
+    progress: { done: "Hecho", resume: "Sigue donde lo dejaste: {title}", next: "A continuación: {title}", reset: "Borrar mi progreso", resetSure: "Haz clic otra vez para borrarlo", resetDone: "Progreso borrado." },
     brand: "Regiones de la Cuenta de Apple, para principiantes",
     desc: "Una guía no oficial sobre los países y regiones de la Cuenta de Apple: qué decide la región, cómo crear una cuenta de EE. UU. o de Turquía y pagar con ella, cómo iniciar sesión en el App Store con otra cuenta sin mover iCloud, y qué vigilar al cambiar de región o al suscribirte.",
     skip: "Ir al contenido",

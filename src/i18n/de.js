@@ -5,6 +5,7 @@
 // 文字和中英文页一样：界面照 layouts/Site.astro 的 UI.en，首页照 views/Home.astro 的 EN（完整教程按钮多写了「English」），组件照各组件里的英文。
 export default {
   ui: {
+    progress: { done: "Erledigt", resume: "Mach weiter, wo du aufgehört hast: {title}", next: "Als Nächstes: {title}", reset: "Meinen Fortschritt löschen", resetSure: "Zum Löschen noch einmal klicken", resetDone: "Fortschritt gelöscht." },
     brand: "Apple Account-Regionen, einfach erklärt",
     desc: "Eine inoffizielle Anleitung zu Ländern und Regionen von Apple Accounts: was die Region bestimmt, wie du einen Account für die USA oder die Türkei erstellst und damit bezahlst, wie du den App Store mit einem anderen Account anmeldest, während iCloud bleibt, wo es ist, und worauf du beim Regionswechsel und bei Abos achten solltest.",
     skip: "Zum Inhalt springen",
