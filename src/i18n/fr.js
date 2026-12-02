@@ -5,7 +5,7 @@
 // 文字和中英文页一样：界面照 layouts/Site.astro 的 UI.en，首页照 views/Home.astro 的 EN（完整教程按钮多写了「English」），组件照各组件里的英文。
 export default {
   ui: {
-    progress: { done: "Terminé", resume: "Reprendre où vous en étiez : {title}", next: "À suivre : {title}", reset: "Effacer ma progression", resetSure: "Cliquez encore une fois pour effacer", resetDone: "Progression effacée." },
+    progress: { done: "Terminé", resume: "Reprendre où vous en étiez : {title}", next: "Étape suivante : {title}", reset: "Effacer ma progression", resetSure: "Cliquez encore une fois pour effacer", resetDone: "Progression effacée." },
     brand: "Les régions des comptes Apple, expliquées simplement",
     desc: "Un guide non officiel sur le pays ou la région des comptes Apple : ce que décide la région, comment créer un compte américain ou turc et payer, comment connecter l’App Store à un autre compte sans toucher à iCloud, et à quoi faire attention quand on change de région ou qu’on s’abonne.",
     skip: "Aller au contenu",
