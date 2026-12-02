@@ -564,3 +564,10 @@
   [dir="rtl"] .xxd-toc a { border-left: 0; border-right: 1px solid var(--line); padding: var(--space-1) var(--space-3) var(--space-1) 0; }
   [dir="rtl"] .xxd-toc a[aria-current=true] { border-right-color: var(--action); box-shadow: inset -1px 0 0 var(--action); }
 }
+
+/* 翻页：浏览器自带的跨页过渡，正文淡入，顶栏和侧栏两页一样所以看起来不动。
+   系统设了「减少动态效果」的人没有过渡；不认这条规则的浏览器照旧整页切换。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+}

@@ -100,6 +100,8 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <link rel="stylesheet" href={asset("xxd/xxd.css")} />
     <link rel="stylesheet" href={asset("site.css")} />
     <script is:inline src={asset("xxd/icons.js")}></script>
+    <!-- 鼠标在站内链接上停一下，浏览器就先把那一页取回来（不执行它的脚本），点下去更快。不认这个的浏览器当它不存在 -->
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: `${import.meta.env.BASE_URL}*` }, eagerness: "moderate" }] })} />
     <script is:inline src={asset("xxd/xxd.js")}></script>
   </head>
   <body class="xxd-page">
@@ -202,6 +204,18 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           )}
         </div>
       </nav>
+
+      <!-- 翻页以后侧栏停在原来的位置：离开时记下滚到哪，新页面画出来之前放回去；当前这一项不在视野里就滚到它 -->
+      <script is:inline>
+        (() => {
+          const nav = document.getElementById("site-nav");
+          const box = [nav, ...nav.querySelectorAll("*")].find((el) => el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) || nav;
+          try { const y = sessionStorage.getItem("xxd-region-nav-y"); if (y) box.scrollTop = +y; } catch {}
+          const cur = nav.querySelector('[aria-current="page"]');
+          if (cur) { const a = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) cur.scrollIntoView({ block: "center" }); }
+          addEventListener("pagehide", () => { try { sessionStorage.setItem("xxd-region-nav-y", String(box.scrollTop)); } catch {} });
+        })();
+      </script>
 
       <main id="main" class="site-main">
         <slot />
